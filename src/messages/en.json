@@ -123,19 +123,34 @@
     "subtitle": "Your trust is our privilege.",
     "items": [
       {
-        "quote": "I had been looking for a doctor whose results look natural for a long time. The result was excellent — friends noticed, but nobody could tell what had been done.",
+        "quote": "Natural result — friends noticed, but nobody could tell.",
         "name": "Maryam K.",
         "role": "Rejuvenation patient"
       },
       {
-        "quote": "I felt comfortable from the very first consultation. Everything was explained clearly and professionally, and the final result went beyond what I expected.",
+        "quote": "Clear advice, no pressure. I knew exactly what to expect.",
         "name": "Negin R.",
         "role": "Filler patient"
       },
       {
-        "quote": "The practice is calm and genuinely professional. The standard of work was very high and it completely earned my trust.",
+        "quote": "Calm practice, immaculate work. It earned my full trust.",
         "name": "Aida H.",
         "role": "Mesotherapy patient"
+      },
+      {
+        "quote": "Fresh, not frozen — exactly the result I hoped for.",
+        "name": "Sara M.",
+        "role": "Botox patient"
+      },
+      {
+        "quote": "Always on time, careful and genuinely kind.",
+        "name": "Leila T.",
+        "role": "Laser patient"
+      },
+      {
+        "quote": "Even the consultation was honest and thorough.",
+        "name": "Zahra P.",
+        "role": "Consultation"
       }
     ]
   },

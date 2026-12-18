@@ -123,19 +123,34 @@
     "subtitle": "Ihr Vertrauen ist unser Privileg.",
     "items": [
       {
-        "quote": "Ich suchte lange nach einer Ärztin, deren Ergebnis natürlich aussieht. Das Ergebnis war hervorragend — Freunde haben es bemerkt, aber niemand wusste, was gemacht wurde.",
+        "quote": "Natürliches Ergebnis — Freunde haben es bemerkt, aber niemand hat es gesehen.",
         "name": "Maryam K.",
         "role": "Patientin, Verjüngung"
       },
       {
-        "quote": "Vom ersten Beratungstermin an hatte ich ein gutes Gefühl. Alles wurde klar und professionell erklärt, und das Endergebnis hat meine Erwartungen übertroffen.",
+        "quote": "Klare Beratung ohne Druck. Ich wusste genau, was auf mich zukommt.",
         "name": "Negin R.",
         "role": "Patientin, Filler"
       },
       {
-        "quote": "Die Praxis ist ruhig und wirklich professionell. Die Qualität der Arbeit war sehr hoch und hat mein Vertrauen völlig begründet.",
+        "quote": "Ruhige Praxis, saubere Arbeit. Hat mein volles Vertrauen verdient.",
         "name": "Aida H.",
         "role": "Patientin, Mesotherapie"
+      },
+      {
+        "quote": "Frisch statt maskenhaft — genau das Ergebnis, das ich wollte.",
+        "name": "Sara M.",
+        "role": "Patientin, Botox"
+      },
+      {
+        "quote": "Immer pünktlich, sorgfältig und herzlich.",
+        "name": "Leila T.",
+        "role": "Patientin, Laser"
+      },
+      {
+        "quote": "Schon das Beratungsgespräch war ehrlich und gründlich.",
+        "name": "Zahra P.",
+        "role": "Erstberatung"
       }
     ]
   },

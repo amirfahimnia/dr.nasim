@@ -13,9 +13,39 @@ export async function Testimonials() {
   const t = await getTranslations("Testimonials");
   const items = (t.raw("items") as Testimonial[]) ?? [];
 
+  /* The track holds two identical groups so the loop is seamless; the second
+     copy is hidden from assistive tech to avoid reading every quote twice. */
+  const group = (duplicate: boolean) => (
+    <div
+      className="testimonials__group"
+      aria-hidden={duplicate || undefined}
+      key={duplicate ? "duplicate" : "primary"}
+    >
+      {items.map((item, idx) => (
+        <figure className="testimonials__card" key={`${duplicate}-${idx}`}>
+          <QuoteIcon
+            size={18}
+            className="testimonials__quote-icon"
+            strokeWidth={1.6}
+          />
+          <blockquote className="testimonials__quote">
+            <p>&ldquo;{item.quote}&rdquo;</p>
+          </blockquote>
+          <figcaption className="testimonials__byline">
+            <span className="testimonials__author-name">{item.name}</span>
+            <span className="testimonials__author-sep" aria-hidden>
+              ·
+            </span>
+            <span className="testimonials__author-role">{item.role}</span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+
   return (
     <section
-      id="results"
+      id="reviews"
       className="testimonials"
       aria-labelledby="testimonials-title"
     >
@@ -31,36 +61,14 @@ export async function Testimonials() {
           </h2>
           <p className="testimonials__subtitle">{t("subtitle")}</p>
         </header>
-
-        <div className="testimonials__list">
-          {items.map((item, idx) => (
-            <figure
-              key={item.name}
-              className="testimonials__card"
-            >
-              <QuoteIcon
-                size={28}
-                className="testimonials__quote-icon"
-                strokeWidth={1.4}
-              />
-              <blockquote className="testimonials__quote">
-                <p>&ldquo;{item.quote}&rdquo;</p>
-              </blockquote>
-              <figcaption className="testimonials__byline">
-                <div className="testimonials__author">
-                  <p className="testimonials__author-name">
-                    {item.name}
-                  </p>
-                  <p className="testimonials__author-role">{item.role}</p>
-                </div>
-                <span className="testimonials__index" aria-hidden>
-                  {String(idx + 1).padStart(2, "0")}
-                </span>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
       </Container>
+
+      <div className="testimonials__marquee">
+        <div className="testimonials__track">
+          {group(false)}
+          {group(true)}
+        </div>
+      </div>
     </section>
   );
 }

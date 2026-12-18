@@ -17,7 +17,6 @@ const NAV_KEYS = [
   "about",
   "guests",
   "articles",
-  "reviews",
   "contact"
 ] as const;
 

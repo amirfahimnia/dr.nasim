@@ -28,6 +28,8 @@ export function Navbar() {
 
   const [scrolled, setScrolled] = React.useState(false);
   const [open, setOpen] = React.useState(false);
+  const drawerRef = React.useRef<HTMLDivElement | null>(null);
+  const hamburgerRef = React.useRef<HTMLButtonElement | null>(null);
 
   React.useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -45,6 +47,37 @@ export function Navbar() {
       document.body.style.overflow = original;
     };
   }, [open]);
+
+  // Close the drawer on Escape, when navigating, or when resizing to desktop
+  React.useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    const onPointerDown = (event: PointerEvent) => {
+      const target = event.target;
+      if (!(target instanceof Node)) return;
+      if (drawerRef.current?.contains(target)) return;
+      if (hamburgerRef.current?.contains(target)) return;
+      setOpen(false);
+    };
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const onDesktop = () => {
+      if (desktop.matches) setOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    desktop.addEventListener("change", onDesktop);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+      desktop.removeEventListener("change", onDesktop);
+    };
+  }, [open]);
+
+  React.useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
 
   const hrefFor = (key: (typeof NAV_KEYS)[number]) => {
     if (key === "services") return `/${locale}/treatments`;
@@ -111,6 +144,7 @@ export function Navbar() {
           <LanguageDropdown />
           <BookingCTA />
           <button
+            ref={hamburgerRef}
             type="button"
             onClick={() => setOpen((v) => !v)}
             className="navbar__hamburger"
@@ -126,7 +160,7 @@ export function Navbar() {
       {/* Mobile drawer */}
       {open ? (
         <div id="primary-mobile-nav" className="navbar__drawer">
-          <div className="navbar__drawer-card">
+          <div ref={drawerRef} className="navbar__drawer-card">
             <nav
               className="navbar__drawer-list"
               aria-label="Primary mobile"

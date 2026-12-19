@@ -14,6 +14,11 @@ const projectRoot =
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // Dev-only: allow the dev server's JS assets to load when the site is opened
+  // via 127.0.0.1, a LAN IP (e.g. from a phone) or a *.local hostname.
+  // Without this Next.js returns 403 for /_next chunks and client components
+  // (mobile menu, language dropdown, booking form) never hydrate.
+  allowedDevOrigins: ["127.0.0.1", "192.168.*.*", "*.local"],
   turbopack: {
     root: path.resolve(projectRoot)
   },

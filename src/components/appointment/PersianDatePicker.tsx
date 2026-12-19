@@ -221,6 +221,7 @@ export function PersianDatePicker({
     <div className="booking__date" ref={rootRef}>
       <button
         ref={buttonRef}
+        id="booking-date"
         type="button"
         aria-haspopup="dialog"
         aria-expanded={open}

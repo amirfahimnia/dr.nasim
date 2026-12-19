@@ -1,14 +1,17 @@
 /* ----------------------------------------------------------------------------
- * .navbar — sticky site header. Transparent at top, gains a cream/blur
- * background once scrolled. Brand cluster is on the LEFT on mobile and
- * pushed to the start edge on desktop where the primary nav sits in the
- * middle and the action cluster sits on the end edge.
+ * .navbar — sticky site header. Solid cream background at all times so page
+ * content never shows through while scrolling; gains a shadow + hairline
+ * once scrolled. Brand cluster is on the LEFT on mobile and pushed to the
+ * start edge on desktop where the primary nav sits in the middle and the
+ * action cluster sits on the end edge.
  * --------------------------------------------------------------------------*/
 .navbar {
   position: sticky;
   inset-block-start: 0;
   z-index: 40;
   width: 100%;
+  background: var(--color-cream);
+  border-block-end: 1px solid transparent;
   transition:
     background-color 300ms ease-out,
     box-shadow 300ms ease-out,
@@ -17,11 +20,9 @@
 
 /* Scrolled state — applied via JS */
 .navbar--scrolled {
-  background: rgba(251, 247, 242, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  box-shadow: var(--shadow-xs);
-  border-block-end: 1px solid rgba(232, 221, 208, 0.4);
+  background: var(--color-cream-soft);
+  box-shadow: var(--shadow-sm);
+  border-block-end-color: rgba(232, 221, 208, 0.7);
 }
 
 .navbar__inner {

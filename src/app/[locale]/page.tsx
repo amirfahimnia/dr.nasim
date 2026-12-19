@@ -2,7 +2,7 @@ import { setRequestLocale } from "next-intl/server";
 
 import { Navbar } from "@/components/navbar/Navbar";
 import { Hero } from "@/components/hero/Hero";
-import { Marquee } from "@/components/marquee/Marquee";
+// import { Marquee } from "@/components/marquee/Marquee";
 import { Services } from "@/components/services/Services";
 import { About } from "@/components/about/About";
 import { Guests } from "@/components/guests/Guests";
@@ -26,7 +26,7 @@ export default async function HomePage({ params }: Props) {
       <Navbar />
       <main id="main">
         <Hero />
-        <Marquee />
+        {/* <Marquee /> */}
         <Services />
         <About withReadMore />
         <Guests />

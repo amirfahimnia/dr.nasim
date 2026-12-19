@@ -150,6 +150,22 @@ export function AppointmentForm({
     requestAnimationFrame(() => headingRef.current?.focus());
   };
 
+  const focusFirstError = (index: number, found: Errors) => {
+    requestAnimationFrame(() => {
+      const target =
+        index === 0
+          ? document.getElementById("booking-service")
+          : index === 1
+            ? document.getElementById("booking-date")
+            : found.name
+              ? document.getElementById("booking-name")
+              : document.getElementById("booking-phone");
+      if (!target) return;
+      target.focus({ preventScroll: false });
+      target.scrollIntoView({ block: "center", behavior: "smooth" });
+    });
+  };
+
   const validate = (index: number): Errors => {
     const next: Errors = {};
 
@@ -193,14 +209,51 @@ export function AppointmentForm({
   const goNext = () => {
     const found = validate(step);
     setErrors(found);
-    if (Object.keys(found).length === 0) goTo(step + 1);
+    if (Object.keys(found).length === 0) {
+      goTo(step + 1);
+    } else {
+      focusFirstError(step, found);
+    }
+  };
+
+  const goToRequested = (target: number) => {
+    const bounded = Math.min(Math.max(target, 0), LAST_STEP);
+    if (bounded === step) return;
+
+    if (bounded < step) {
+      goTo(bounded);
+      return;
+    }
+
+    // Moving forward: validate each step in between. If one is incomplete,
+    // open it with its errors instead of silently ignoring the click.
+    for (let index = step; index < bounded; index += 1) {
+      const found = validate(index);
+      if (Object.keys(found).length > 0) {
+        if (index === step) {
+          setErrors(found);
+          focusFirstError(index, found);
+        } else {
+          goTo(index);
+          setErrors(found);
+          focusFirstError(index, found);
+        }
+        return;
+      }
+    }
+
+    goTo(bounded);
   };
 
   const onSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const found = validate(LAST_STEP);
     setErrors(found);
-    if (Object.keys(found).length === 0) setSent(true);
+    if (Object.keys(found).length === 0) {
+      setSent(true);
+    } else {
+      focusFirstError(LAST_STEP, found);
+    }
   };
 
   const toDisplayDigits = (text: string) =>
@@ -314,8 +367,7 @@ export function AppointmentForm({
                   done && "booking__step--done"
                 )}
                 aria-current={active ? "step" : undefined}
-                disabled={index > step}
-                onClick={() => goTo(index)}
+                onClick={() => goToRequested(index)}
               >
                 <span className="booking__step-rail">
                   <span
